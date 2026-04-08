@@ -1,0 +1,121 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  color: #1f2937;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-bar input,
+.filter-bar select {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.filter-bar input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.mission-list {
+  display: grid;
+  gap: 12px;
+  max-height: 75vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.mission-card {
+  display: flex;
+  gap: 14px;
+  background: white;
+  border-radius: 14px;
+  padding: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: transform 0.15s ease;
+}
+
+.mission-card:hover {
+  transform: translateY(-2px);
+}
+
+.mission-patch {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.failed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.unknown {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.message {
+  padding: 12px 0;
+}
+
+.error {
+  color: crimson;
+}
+
+app-mission-detail {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-list {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  app-mission-detail {
+    position: static;
+  }
+}

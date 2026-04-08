@@ -1,0 +1,22 @@
+@if (mission) {
+  <div>
+    <h2>{{ mission.name }}</h2>
+
+    @if (mission.links.patch.small) {
+      <img [src]="mission.links.patch.small" />
+    }
+
+    <p>Flight #: {{ mission.flight_number }}</p>
+    <p>Year: {{ mission.date_utc | launchYear }}</p>
+
+    <p>
+      @switch (mission.success) {
+        @case (true) { Successful }
+        @case (false) { Failed }
+        @default { Upcoming }
+      }
+    </p>
+
+    <p>{{ mission.details }}</p>
+  </div>
+}

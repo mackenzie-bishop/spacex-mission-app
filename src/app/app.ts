@@ -1,12 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { MissionListComponent } from './components/mission-list/mission-list';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [MissionListComponent],
+  template: `<app-mission-list></app-mission-list>`
 })
-export class App {
-  protected readonly title = signal('spacex-mission-app');
-}
+export class AppComponent {}

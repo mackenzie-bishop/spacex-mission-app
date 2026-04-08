@@ -1,0 +1,64 @@
+<div class="page">
+  <h1>🚀 SpaceX Mission Explorer</h1>
+
+  <form [formGroup]="filterForm" class="filter-bar">
+    <input
+      type="text"
+      formControlName="search"
+      placeholder="Search mission name"
+    />
+
+    <select formControlName="status">
+      <option value="all">All</option>
+      <option value="success">Successful</option>
+      <option value="failed">Failed</option>
+      <option value="upcoming">Upcoming</option>
+    </select>
+  </form>
+
+  @if (loading()) {
+    <p class="message">Loading missions...</p>
+  } @else if (error()) {
+    <p class="message error">{{ error() }}</p>
+  } @else {
+    <div class="layout">
+      <div class="mission-list">
+        @if (filteredLaunches().length === 0) {
+          <p class="message">No missions match your filter.</p>
+        } @else {
+          @for (mission of filteredLaunches(); track mission.id) {
+            <div class="mission-card" (click)="selectMission(mission)">
+              @if (mission.links.patch.small) {
+                <img
+                  [src]="mission.links.patch.small"
+                  [alt]="mission.name"
+                  class="mission-patch"
+                />
+              }
+
+              <div>
+                <h3>{{ mission.name }}</h3>
+                <p>{{ mission.date_utc | date:'mediumDate' }}</p>
+                <p>Year: {{ mission.date_utc | launchYear }}</p>
+
+                @switch (mission.success) {
+                  @case (true) {
+                    <span class="badge success">Successful</span>
+                  }
+                  @case (false) {
+                    <span class="badge failed">Failed</span>
+                  }
+                  @default {
+                    <span class="badge unknown">Upcoming/Unknown</span>
+                  }
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+
+      <app-mission-detail [mission]="selectedMission()"></app-mission-detail>
+    </div>
+  }
+</div>
